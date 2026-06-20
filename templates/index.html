@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Lista de Tareas</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 480px;
+            margin: 40px auto;
+            background: #f5f5f5;
+            color: #222;
+        }
+        h1 {
+            text-align: center;
+        }
+        form.add-form {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 20px;
+        }
+        input[type="text"] {
+            flex: 1;
+            padding: 8px;
+            font-size: 1rem;
+        }
+        button {
+            padding: 8px 12px;
+            font-size: 1rem;
+            cursor: pointer;
+        }
+        ul {
+            list-style: none;
+            padding: 0;
+        }
+        li {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: white;
+            padding: 10px;
+            margin-bottom: 8px;
+            border-radius: 4px;
+        }
+        li span.done {
+            text-decoration: line-through;
+            color: #888;
+        }
+        .actions form {
+            display: inline;
+        }
+        .empty {
+            text-align: center;
+            color: #888;
+        }
+    </style>
+</head>
+<body>
+    <h1>Lista de Tareas</h1>
+
+    <form class="add-form" action="{{ url_for('add') }}" method="post">
+        <input type="text" name="title" placeholder="Nueva tarea..." required>
+        <button type="submit">Agregar</button>
+    </form>
+
+    {% if tasks %}
+    <ul>
+        {% for task in tasks %}
+        <li>
+            <span class="{{ 'done' if task.done else '' }}">{{ task.title }}</span>
+            <span class="actions">
+                <form action="{{ url_for('complete', task_id=task.id) }}" method="post">
+                    <button type="submit">{{ 'Deshacer' if task.done else 'Completar' }}</button>
+                </form>
+                <form action="{{ url_for('delete', task_id=task.id) }}" method="post">
+                    <button type="submit">Eliminar</button>
+                </form>
+            </span>
+        </li>
+        {% endfor %}
+    </ul>
+    {% else %}
+    <p class="empty">No hay tareas todavía.</p>
+    {% endif %}
+</body>
+</html>

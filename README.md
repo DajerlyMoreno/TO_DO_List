@@ -42,15 +42,3 @@ python_pro/
 ├── Procfile             # Comando de arranque para el servidor de producción (Render)
 └── README.md
 ```
-
-## Despliegue gratuito (Render)
-
-1. Sube el proyecto a un repositorio de GitHub (sin la carpeta `venv/`, ya excluida por `.gitignore`).
-2. Crea una cuenta en [render.com](https://render.com) y selecciona **New > Web Service**.
-3. Conecta tu repositorio de GitHub.
-4. Configura:
-   - **Build Command**: `pip install -r requirements.txt`
-   - **Start Command**: `gunicorn app:app`
-5. Despliega. Render te dará una URL pública (ej. `https://tu-proyecto.onrender.com`).
-
-> Nota: en el plan gratuito, el servicio se "duerme" tras 15 minutos sin tráfico y demora unos segundos en despertar con la siguiente visita.
